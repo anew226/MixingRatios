@@ -1,0 +1,45 @@
+PS C:\Users\anew2\Documents\My Projects\HydraulicCalculations> vim .\index.html .\styles.css .\app.js .\index.html
+
+================
+New Ideas:
+- Could separrate app into different categories (at home screen):
+    - Hydraulic 
+    - Pneumatics
+    - Electrical
+    - Fuel
+    - Sealants
+    - Unit Conversions
+    - Safety?
+
+- Add these cacluations:
+    - Hydraulics
+        - For SC4700 Yaw Damper (speed calculator to use 'calculated stroke'
+          (e.g.: 4.210 - 1.121 = 3.089) option / or choose to just insert
+          number
+
+    - Pneumatics
+        - take a look at
+
+    - Electrical
+        - Ohms law calc
+        - calculate resistances of complex circuits
+        - calculate resistances of parrellel circuits
+        - different power calculations
+        - go through course to find other calculations
+
+    - Fuel
+        - unit calculations
+        - Flows
+        - ask guys in Fuel?
+
+    - Sealants
+        - Have a list of commonly mixed chemicals' ratios (and calculate
+          mixture like the excel spreadsheet)
+        - Also have an option to set 'custom' mix ratio
+
+    - Unit Conversions
+        - cubic centimeters to cubic inches
+
+    - Safety
+        - ?
+
