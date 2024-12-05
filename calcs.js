@@ -1,3 +1,5 @@
+// https://www.mathjax.org/
+
 let calcDivs = document.querySelectorAll(".calculations div");
 let selector = document.querySelector("select");
 let unitDescr = document.querySelectorAll(".unitDescriptions h2");
@@ -25,15 +27,15 @@ document.querySelector("#clear").addEventListener("click", function() {
     clearInputs.forEach(function(el) {
         el.value = " ";
     });
-    let clearSpans = document.querySelectorAll("span");
-    clearSpans.forEach(function (el) {
-        el.innerHTML = "____";
-    });
-    document.getElementById("graph_draw").innerHTML = "&#9711;&#9711;&#9711;&#9711;&#9711;--&#9711;&#9711;&#9711;&#9711;&#9711;";
+    // let clearSpans = document.querySelectorAll("span");
+    // clearSpans.forEach(function (el) {
+        // el.innerHTML = "____";
+    // });
+    // document.getElementById("graph_draw").innerHTML = "&#9711;&#9711;&#9711;&#9711;&#9711;--&#9711;&#9711;&#9711;&#9711;&#9711;";
 });
 
 function unitSelection(value) {
-    if (value === "31073") {
+    if (value === "FlowCorrections") {
         // clears calculations divs
         for (i = 0; i < calcDivs.length; i++) {
             calcDivs[i].style.display = "none";
@@ -47,7 +49,7 @@ function unitSelection(value) {
             unitDescr[j].style.display = "none";
         }
         unitDescr[1].style.display = "block"
-    } else if (value === "31077") {
+    } else if (value === "ppm") {
         // clears calculations divs
         for (i = 0; i < calcDivs.length; i++) {
             calcDivs[i].style.display = "none";
@@ -61,7 +63,7 @@ function unitSelection(value) {
             unitDescr[j].style.display = "none";
         }
         unitDescr[2].style.display = "block"
-    } else if (value === "282700") {
+    } else if (value === "scfm") {
         // clears calculations divs
         for (i = 0; i < calcDivs.length; i++) {
             calcDivs[i].style.display = "none";
@@ -116,7 +118,7 @@ function unitSelection(value) {
     } 
 }
 
-function speedCalc() {
+/* function speedCalc() {
     var stroke = Number(document.getElementById("stroke").value);
     var time = Number(document.getElementById("time").value);
     document.getElementById("displayStroke").innerHTML = stroke.toFixed(3);
@@ -134,7 +136,7 @@ function speedCalc() {
         document.getElementById("displaySpeedin").innerHTML = speed;
         document.getElementById("displaySpeedmm").innerHTML = speedmm;           
     }
-}
+} */
 
 function gain() {
     var u1 = Number(document.getElementById("u1").value);
@@ -166,7 +168,28 @@ function sealFriction() {
     document.getElementById("displayFP2").innerHTML = fp2;
 }
 
-function kDamping() {
+function flowCorrection() {
+    console.log('hi from flow correction')
+    let psi = Number(document.getElementById('psi').value),
+        flow = Number(document.getElementById('flow').value),
+        // NOTE: ambient air = 14.7psi
+        ambient_air = 14.7;
+        corr_factor = Math.sqrt((psi + ambient_air) / ambient_air),
+        corr_flow = flow * corr_factor;
+
+    if (psi === 0 || flow === 0) {
+        document.getElementById('displayCorrFactor').innerText = "____";
+        document.getElementById('displayCorrFlow').innerText = "____";
+    } else {
+        // display corr_factor
+        document.getElementById('displayCorrFactor').innerText = corr_factor;
+        // display corr_flow
+        document.getElementById('displayCorrFlow').innerText = corr_flow;
+
+    }
+}
+
+/* function kDamping() {
     var force = Number(document.getElementById("force").value);
     var time = Number(document.getElementById("timeDC").value);
     var stroke = Number(document.getElementById("stroke").value);
@@ -187,7 +210,7 @@ function kDamping() {
     } else {
         document.getElementById("displayKDamping").innerHTML = K;
     }
-}
+} */
 
 // ============================
 // == null adjustment 282700 ==
@@ -1037,4 +1060,4 @@ function nullAdjust_283200() {
     // *********************************************
 }
 // == null adjustment 283200 end ==
-// ================================
+// ================================      
