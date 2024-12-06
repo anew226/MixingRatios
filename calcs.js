@@ -206,7 +206,7 @@ function GrPerMin_calc() {
     let GrPerMin = Number(document.getElementById('GrPerMin_input').value),
         // ppm = GrPerMin*0.0022,
         ppm = GrPerMin*0.0022046278573573,
-        scfm = GrPerMin*13.14;
+        scfm = ppm*13.14;
 
     if (GrPerMin === 0) {
         document.getElementById('GrPerMin_to_ppm').innerText = '--';
@@ -218,11 +218,16 @@ function GrPerMin_calc() {
 }
 
 function GrPerSec_calc() {
-    // == left off here == confusing unit conversions
-    // == NOTE: DOUBLE CHECK EVERYTHING!!!! ==
+    // == NOTE: confusing conversions DOUBLE CHECK EVERYTHING!!!! ==
+    // NOTE: everthing thing checked out :-D all is correct
+    // https://www.unitconverters.net/flow-mass/pound-hour-to-gram-second.htm (NOTE: test for safety valve must be in grams/second (g/s))
+    // - **Result:** 20 gram/second = 158.73282877 pound/hour
+    // 
+    // https://xchanger.com/calculators/gas-flow-calculator/
+    // - **Result:** 159 pound/hour = 35 SCFM
     let GrPerSec = Number(document.getElementById('GrPerSec_input').value),
-        ppm = GrPerSec*0.0085714304611058,
-        scfm = GrPerSec*0.112623;
+        ppm = GrPerSec*0.13227,
+        scfm = ppm*13.14;
 
     if (GrPerSec === 0) {
         document.getElementById('GrPerSec_to_ppm').innerText = '--';
@@ -232,3 +237,31 @@ function GrPerSec_calc() {
         document.getElementById('GrPerSec_to_scfm').innerText = scfm.toFixed(4);
     }
 }
+
+function GallonPerSec_calc() {
+    let GallonPerSec = Number(document.getElementById('GallonPerSec_input').value),
+        scfm = GallonPerSec*1.73545,
+        ppm = scfm*0.0761;
+
+    if (GallonPerSec === 0) {
+        document.getElementById('GallonPerSec_to_ppm').innerText = '--';
+        document.getElementById('GallonPerSec_to_scfm').innerText = '--';
+    } else {
+        document.getElementById('GallonPerSec_to_ppm').innerText = ppm.toFixed(4);
+        document.getElementById('GallonPerSec_to_scfm').innerText = scfm.toFixed(4);
+    }
+}
+
+function flowCorrFactor_calc() {
+    let psi = Number(document.getElementById('flowCorr_psi_input').value),
+        flow = Number(document.getElementById('flowCorr_flow_input').value),
+        ambient_psi = 14.7,
+        corrFactor = Math.sqrt((psi + ambient_psi)/ambient_psi),
+        corrFlow = corrFactor*flow;
+    console.log(flow)
+
+    document.getElementById('corrFactor').innerText = corrFactor.toFixed(4);
+    document.getElementById('corrFlow').innerText = corrFlow.toFixed(4);
+}
+flowCorrFactor_calc();
+

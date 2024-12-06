@@ -591,7 +591,7 @@
           </tr>
           <tr id="GallonPerSec_calc" class="calc">
             <td>
-              <input type="number" id="GallonPerSec_input" name="GallonPerSec_input">
+              <input type="number" id="GallonPerSec_input" name="GallonPerSec_input" oninput="GallonPerSec_calc();">
             </td>
             <td><span id="GallonPerSec_to_ppm">--</span></td>
             <td><span id="GallonPerSec_to_scfm">--</span></td>
@@ -617,9 +617,9 @@
           </tr>
           <tr id="flowCorrFactor_calc" class="calc">
             <td>
-              <input type="number" id="flowCorr_psi_input" name="flowCorr_psi_input">
+              <input type="number" id="flowCorr_psi_input" name="flowCorr_psi_input" oninput="flowCorrFactor_calc();">
             </td>
-            <td colspan="2"><span id="correctionFactor">--</span></td>
+            <td colspan="2"><span id="corrFactor"></span></td>
           </tr>
           <tr class="empty_row">
             <td></td>
@@ -632,9 +632,9 @@
           </tr>
           <tr id="flowCorrFlow_calc" class="calc">
             <td>
-              <input type="number" id="flowCorr_flow_input" name="flowCorr_flow_input">
+              <input type="number" id="flowCorr_flow_input" name="flowCorr_flow_input" oninput="flowCorrFactor_calc();">
             </td>
-            <td colspan="2"><span id="correctedFlow">--</span></td>
+            <td colspan="2"><span id="corrFlow">--</span></td>
           </tr>
         </tbody>
       </table>
