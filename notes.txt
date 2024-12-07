@@ -43,3 +43,61 @@ New Ideas:
     - Safety
         - ?
 
+-------
+    var splitValue = input2.value.split('');
+    var charactersToFilter = 0;
+    var filteredSplitValue = splitValue.map(function(character) {
+            if(!digitPeriodRegExp.test(character)) {
+                charactersToFilter++;
+                return '';
+            }
+        
+            return character;
+        });
+    
+    if(!charactersToFilter) {
+        return;
+    }
+    
+    input2.value = filteredSplitValue.join('');
+    
+    /*
+     * We need to keep track of the caret position, which is the `selectionStart`
+     * property, otherwise if our caret is in the middle of the value, pressing an
+     * invalid character would send our caret to the end of the value.
+     */
+    var charactersBeforeSelectionStart = filteredSplitValue.slice(0, input2.selectionStart);
+    var filteredCharactersBeforeSelectionStart = charactersBeforeSelectionStart.filter(function(character) {
+            return !character;
+        });
+    var totalFilteredCharactersBeforeSelectionStart = filteredCharactersBeforeSelectionStart.length;
+    var newSelectionStart = input2.selectionStart - totalFilteredCharactersBeforeSelectionStart;
+    
+    input2.selectionStart = newSelectionStart;
+    input2.selectionEnd = input2.selectionStart;
+}, false);
+
+-----
+/* Based on this http://jsfiddle.net/brettwp/J4djY/*/
+function detectDoubleTapClosure() {
+  let lastTap = 0;
+  let timeout;
+  return function detectDoubleTap(event) {
+    const curTime = new Date().getTime();
+    const tapLen = curTime - lastTap;
+    if (tapLen < 500 && tapLen > 0) {
+      console.log('Double tapped!');
+      event.preventDefault();
+    } else {
+      timeout = setTimeout(() => {
+        clearTimeout(timeout);
+      }, 500);
+    }
+    lastTap = curTime;
+  };
+}
+
+/* Regex test to determine if user is on mobile */
+if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+  document.body.addEventListener('touchend', detectDoubleTapClosure());
+}

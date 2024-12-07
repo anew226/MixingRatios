@@ -134,9 +134,12 @@ function flowCorrection() {
         document.getElementById('displayCorrFactor').innerText = corr_factor;
         // display corr_flow
         document.getElementById('displayCorrFlow').innerText = corr_flow;
-
     }
 }
+flowCorrection();
+
+
+
 
 function inHg_calc() {
     let inHg = Number(document.getElementById('inHg_input').value),
@@ -151,6 +154,7 @@ function inHg_calc() {
         document.getElementById('inHg_to_inAq').innerText = inAq.toFixed(4);
     }
 }
+inHg_calc();
 
 function psi_calc() {
     let psi = Number(document.getElementById('psi_input').value),
@@ -165,6 +169,7 @@ function psi_calc() {
         document.getElementById('psi_to_inAq').innerText = inAq.toFixed(4);
     }
 }
+psi_calc();
 
 function inAq_calc() {
     let inAq = Number(document.getElementById('inAq_input').value),
@@ -179,6 +184,7 @@ function inAq_calc() {
         document.getElementById('inAq_to_inHg').innerText = inHg.toFixed(4);
     }
 }
+inAq_calc();
 
 function ppm_calc() {
     let ppm = Number(document.getElementById('ppm_input').value),
@@ -190,6 +196,7 @@ function ppm_calc() {
         document.getElementById('ppm_to_scfm').innerText = scfm.toFixed(4);
     }
 }
+ppm_calc();
 
 function scfm_calc() {
     let scfm = Number(document.getElementById('scfm_input').value),
@@ -201,6 +208,7 @@ function scfm_calc() {
         document.getElementById('scfm_to_ppm').innerText = psi.toFixed(4);
     }
 }
+scfm_calc();
 
 function GrPerMin_calc() {
     let GrPerMin = Number(document.getElementById('GrPerMin_input').value),
@@ -216,6 +224,7 @@ function GrPerMin_calc() {
         document.getElementById('GrPerMin_to_scfm').innerText = scfm.toFixed(4);
     }
 }
+GrPerMin_calc();
 
 function GrPerSec_calc() {
     // == NOTE: confusing conversions DOUBLE CHECK EVERYTHING!!!! ==
@@ -237,6 +246,7 @@ function GrPerSec_calc() {
         document.getElementById('GrPerSec_to_scfm').innerText = scfm.toFixed(4);
     }
 }
+GrPerSec_calc();
 
 function GallonPerSec_calc() {
     let GallonPerSec = Number(document.getElementById('GallonPerSec_input').value),
@@ -251,6 +261,7 @@ function GallonPerSec_calc() {
         document.getElementById('GallonPerSec_to_scfm').innerText = scfm.toFixed(4);
     }
 }
+GallonPerSec_calc();
 
 function flowCorrFactor_calc() {
     let psi = Number(document.getElementById('flowCorr_psi_input').value),
@@ -258,10 +269,74 @@ function flowCorrFactor_calc() {
         ambient_psi = 14.7,
         corrFactor = Math.sqrt((psi + ambient_psi)/ambient_psi),
         corrFlow = corrFactor*flow;
-    console.log(flow)
+    // console.log(flow)
 
     document.getElementById('corrFactor').innerText = corrFactor.toFixed(4);
-    document.getElementById('corrFlow').innerText = corrFlow.toFixed(4);
+    document.getElementById('corrFlow').innerText = corrFlow.toFixed(8);
 }
 flowCorrFactor_calc();
+
+
+
+
+// prevents user from entering anything into input that isn't either a digit or qty:1 decimal
+// NOTE: this way it's possible to use type="text" for input (I don't want to have possibility of user scrolling or using arrows to increment number value of input by +1 or -1) WHY? because this form is dealing with a lot of decimals. If user accidentally scrolls or hits arrow key, they will loose their place (number will be overwritten by an integer instead of a decimal)
+const digitPeriodRegExp = /([\d]+[\.]?[\d]*)/,
+    inputs = document.querySelectorAll('input');
+// NOTE: works perfectly :-D
+for (let input of inputs) {
+    input.addEventListener('input', function() {
+        let num = Number(input.value),
+            regGroup = digitPeriodRegExp.exec(input.value);
+
+        if (typeof input.value === "string" && regGroup !== null) {
+            input.value = '';
+            if (regGroup[1]) {
+                input.value = regGroup[1];
+            }
+            input.oninput();
+            return;
+        } else {
+            input.value = '';
+            input.oninput();
+            return;
+        }
+    })
+}
+
+// add gesture for user to select all text in field using doubleclick
+for (let input of inputs) {
+    input.addEventListener('dblclick', function() {
+        input.select();
+    })
+}
+
+// Code by ethanny2
+// https://gist.github.com/ethanny2/44d5ad69970596e96e0b48139b89154b
+// Based on this http://jsfiddle.net/brettwp/J4djY/
+function detectDoubleTapClosure() {
+  let lastTap = 0;
+  let timeout;
+  return function detectDoubleTap(event) {
+    const curTime = new Date().getTime();
+    const tapLen = curTime - lastTap;
+    if (tapLen < 500 && tapLen > 0) {
+      // console.log('Double tapped!');
+        if (event.target.type === "text") {
+            event.target.select();
+        }
+      event.preventDefault();
+    } else {
+      timeout = setTimeout(() => {
+        clearTimeout(timeout);
+      }, 500);
+    }
+    lastTap = curTime;
+  };
+}
+
+/* Regex test to determine if user is on mobile */
+if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+  document.body.addEventListener('touchend', detectDoubleTapClosure());
+}
 

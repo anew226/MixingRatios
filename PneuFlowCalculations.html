@@ -332,9 +332,9 @@
     }
 
     /* remove arrow/spinners: firefox */
-    input[type=number] {
+    /*input[type=number] {
       -moz-appearance: textfield;
-    }
+    }*/
   </style>
   <title>Pneumatic Flow Calculations (air)</title>
 </head>
@@ -456,13 +456,15 @@
       <table>
         <tbody>
           <tr id="inHg">
-            <td>inHg</td>
+            <td>
+              <label for="inHg_input">inHg</label>
+            </td>
             <td>PSI</td>
             <td>inAq</td>
           </tr>
           <tr id="inHg_calc" class="calc">
             <td>
-              <input type="number" id="inHg_input" name="inHg_input" oninput="inHg_calc();">
+              <input type="text" inputmode="numeric" id="inHg_input" name="inHg_input" oninput="inHg_calc();">
             </td>
             <td><span id="inHg_to_psi">--</span></td>
             <td><span id="inHg_to_inAq">--</span></td>
@@ -473,13 +475,15 @@
             <td></td>
           </tr>
           <tr id="psi">
-            <td>PSI</td>
+            <td>
+              <label for="psi_input">PSI</label>
+            </td>
             <td>inHg</td>
             <td>inAq</td>
           </tr>
           <tr id="psi_calc" class="calc">
             <td>
-              <input type="number" id="psi_input" name="psi_input" oninput="psi_calc();">
+              <input type="text" inputmode="numeric" id="psi_input" name="psi_input" oninput="psi_calc();">
             </td>
             <td><span id="psi_to_inHg">--</span></td>
             <td><span id="psi_to_inAq">--</span></td>
@@ -490,13 +494,15 @@
             <td></td>
           </tr>
           <tr id="inAq">
-            <td>inAq</td>
+            <td>
+              <label for="inAq_input">inAq</label>
+            </td>
             <td>PSI</td>
             <td>inHg</td>
           </tr>
           <tr id="inAq_calc" class="calc">
             <td>
-              <input type="number" id="inAq_input" name="inAq_input" oninput="inAq_calc();">
+              <input type="text" inputmode="numeric" id="inAq_input" name="inAq_input" oninput="inAq_calc();">
             </td>
             <td><span id="inAq_to_psi">--</span></td>
             <td><span id="inAq_to_inHg">--</span></td>
@@ -517,13 +523,15 @@
             <td></td>
           </tr>
           <tr id="ppm">
-            <td>PPM</td>
+            <td>
+              <label for="ppm_input">PPM</label>
+            </td>
             <td>SCFM</td>
             <td></td>
           </tr>
           <tr id="ppm_calc" class="calc">
             <td>
-              <input type="number" id="ppm_input" name="ppm_input" oninput="ppm_calc();">
+              <input type="text" inputmode="numeric" id="ppm_input" name="ppm_input" oninput="ppm_calc();">
             </td>
             <td><span id="ppm_to_scfm">--</span></td>
             <td></td>
@@ -534,13 +542,15 @@
             <td></td>
           </tr>
           <tr id="scfm">
-            <td>SCFM</td>
+            <td>
+              <label for="scfm_input">SCFM</label>
+            </td>
             <td>PPM</td>
             <td></td>
           </tr>
           <tr id="scfm_calc" class="calc">
             <td>
-              <input type="number" id="scfm_input" name="scfm_input" oninput="scfm_calc();">
+              <input type="text" inputmode="numeric" id="scfm_input" name="scfm_input" oninput="scfm_calc();">
             </td>
             <td><span id="scfm_to_ppm">--</span></td>
             <td></td>
@@ -551,13 +561,15 @@
             <td></td>
           </tr>
           <tr id="GrPerMin">
-            <td>Gr/minute</td>
+            <td>
+              <label for="GrPerMin_input">Gr/minute</label>
+            </td>
             <td>PPM</td>
             <td>SCFM</td>
           </tr>
           <tr id="GrPerMin_calc" class="calc">
             <td>
-              <input type="number" id="GrPerMin_input" name="GrPerMin_input" oninput="GrPerMin_calc();">
+              <input type="text" inputmode="numeric" id="GrPerMin_input" name="GrPerMin_input" oninput="GrPerMin_calc();">
             </td>
             <td><span id="GrPerMin_to_ppm">--</span></td>
             <td><span id="GrPerMin_to_scfm">--</span></td>
@@ -568,13 +580,15 @@
             <td></td>
           </tr>
           <tr id="GrPerSec">
-            <td>Gr/sec</td>
+            <td>
+              <label for="GrPerSec_input">Gr/sec</label>
+            </td>
             <td>PPM</td>
             <td>SCFM</td>
           </tr>
           <tr id="GrPerSec_calc" class="calc">
             <td>
-              <input type="number" id="GrPerSec_input" name="GrPerSec_input" oninput="GrPerSec_calc();">
+              <input type="text" inputmode="numeric" id="GrPerSec_input" name="GrPerSec_input" oninput="GrPerSec_calc();">
             </td>
             <td><span id="GrPerSec_to_ppm">--</span></td>
             <td><span id="GrPerSec_to_scfm">--</span></td>
@@ -585,13 +599,15 @@
             <td></td>
           </tr>
           <tr id="GallonPerSec">
-            <td>Gallon/sec</td>
+            <td>
+              <label for="GallonPerSec_input">Gallon/sec</label>
+            </td>
             <td>PPM</td>
             <td>SCFM</td>
           </tr>
           <tr id="GallonPerSec_calc" class="calc">
             <td>
-              <input type="number" id="GallonPerSec_input" name="GallonPerSec_input" oninput="GallonPerSec_calc();">
+              <input type="text" inputmode="numeric" id="GallonPerSec_input" name="GallonPerSec_input" oninput="GallonPerSec_calc();">
             </td>
             <td><span id="GallonPerSec_to_ppm">--</span></td>
             <td><span id="GallonPerSec_to_scfm">--</span></td>
@@ -612,12 +628,15 @@
             <td></td>
           </tr>
           <tr id="flowCorrection_factor">
-            <td>PSI</td>
+            <!-- <td>PSI</td> -->
+            <td>
+              <label for="flowCorr_psi_input">PSI</label>
+            </td>
             <td colspan="2">Correction Factor</td>
           </tr>
           <tr id="flowCorrFactor_calc" class="calc">
             <td>
-              <input type="number" id="flowCorr_psi_input" name="flowCorr_psi_input" oninput="flowCorrFactor_calc();">
+              <input type="text" inputmode="numeric" id="flowCorr_psi_input" name="flowCorr_psi_input" oninput="flowCorrFactor_calc();">
             </td>
             <td colspan="2"><span id="corrFactor"></span></td>
           </tr>
@@ -627,12 +646,14 @@
             <td></td>
           </tr>
           <tr id="flowCorr_flow">
-            <td>Flow</td>
+            <td>
+              <label for="flowCorr_flow_input">Flow</label>
+            </td>
             <td colspan="2">Corrected Flow</td>
           </tr>
           <tr id="flowCorrFlow_calc" class="calc">
             <td>
-              <input type="number" id="flowCorr_flow_input" name="flowCorr_flow_input" oninput="flowCorrFactor_calc();">
+              <input type="text" inputmode="numeric" id="flowCorr_flow_input" name="flowCorr_flow_input" oninput="flowCorrFactor_calc();">
             </td>
             <td colspan="2"><span id="corrFlow">--</span></td>
           </tr>
