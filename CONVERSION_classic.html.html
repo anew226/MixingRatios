@@ -22,37 +22,9 @@
       text-shadow: grey 1px 0 1px;
     }
 
-    header nav {
-      background-color: rgba(190, 200, 211, 0.616);
-      height: 43px;
-      box-shadow: grey 1px 1px 2px;
-      display: flex;
-    }
-
-    nav ul {
-      margin: 0 8px;
-      padding: 5px;
-      list-style-type: none;
-    }
-
-    nav li {
-      display: inline-block;
-
-    }
-
-    section p {
-      font-size: 1.2rem;
-      margin: 20px 0 0 0;
-    }
-
     h3 {
       font-size: 2rem;
       margin-bottom: 15px;
-    }
-
-    input {
-      font-size: larger;
-      text-align: center;
     }
 
     .calculations {
@@ -61,6 +33,12 @@
       flex-flow: row wrap;
       justify-content: center;
     }
+
+    input {
+      font-size: larger;
+      text-align: center;
+    }
+
 
     .calculations div {
       background-color: rgb(255, 242, 200);
@@ -71,149 +49,6 @@
       text-align: center;
       margin: 12px;
       width: 390px;
-    }
-
-    .graph_results {
-      background-color: rgb(40, 31, 78);
-      box-sizing: border-box;
-      color: white;
-      display: block;
-      font-family: monospace;
-      font-size: 1.8rem;
-      height: 7rem;
-      margin-top: 10px;
-      padding: 10px;
-      width: 100%;
-    }
-
-    .select:hover {
-      background-color: rgb(243, 239, 235);
-      cursor: pointer;
-      box-shadow: grey 0 0 3px;
-    }
-
-    .select {
-      background-color: rgb(250, 245, 240);
-      border: 1px solid black;
-      font-family: inherit;
-      font-size: 1.5rem;
-    }
-
-    .unitDescriptions h2 {
-      display: none;
-      text-align: center;
-    }
-
-    .hr_DistOverTime {
-      width: 200px;
-      margin: 1px auto;
-    }
-
-    .hr_lvdt {
-      width: 80px;
-      margin: 1px auto;
-    }
-
-    .hr_DampingCoeff {
-      width: 80px;
-      margin-bottom: 0;
-      margin-top: 5px;
-    }
-
-    .denominator {
-      margin-top: 0;
-    }
-
-    .formulaDisplay {
-      background-color: rgb(40, 31, 78);
-      border-radius: 20px;
-      color: white;
-      height: 62px;
-      margin: 0 50px;
-    }
-
-    .FP1,
-    .FP2 {
-      position: relative;
-      top: 10px;
-    }
-
-    .speed,
-    .lvdt {
-      position: relative;
-      top: 7px;
-    }
-
-    .K {
-      position: relative;
-      top: 25px;
-      right: 45px;
-      display: inline;
-      line-height: 0;
-    }
-
-    .dampCoef {
-      position: relative;
-      top: -18px;
-      right: -20px;
-    }
-
-    .Force {
-      margin: 0;
-    }
-
-    section .show {
-      display: block
-    }
-
-    #home:hover,
-    #clear:hover {
-      background-color: rgb(47, 2, 129);
-      cursor: pointer;
-      box-shadow: grey 0 0 3px;
-      color: white
-    }
-
-    #home:active {
-      font-size: 1.45rem;
-      margin: 0 1px;
-    }
-
-    #clear:active {
-      font-size: 1.45rem;
-    }
-
-    #home,
-    #clear {
-      background-color: rgb(250, 245, 240);
-      border: 1px solid black;
-      font-family: inherit;
-      font-size: 1.5rem;
-      line-height: 1.15;
-      margin: 0;
-      overflow: visible;
-      text-transform: none;
-      -webkit-appearance: button;
-    }
-
-    #clear {
-      margin-left: 15px;
-    }
-
-    #speed,
-    #lvdt,
-    #sealFriction,
-    #dampingCoefficient,
-    #null_282700,
-    #null_282800,
-    #null_282900,
-    #null_283200,
-    #graph {
-      display: none;
-    }
-
-    #accuracy {
-      font-size: 2.0rem;
     }
 
     #CONVERSION_classic {
@@ -228,7 +63,6 @@
     }
 
     td {
-      /* border: 1px solid lightgrey; */
       border: none;
       width: 120px;
     }
@@ -246,6 +80,7 @@
     #ppm_calc,
     #scfm,
     #scfm_calc,
+    #sccm_calc,
     #GrPerMin,
     #GrPerMin_calc,
     #GrPerSec,
@@ -274,6 +109,7 @@
 
     #ppm_input,
     #scfm_input,
+    #sccm_input,
     #GrPerMin_input,
     #GrPerSec_input,
     #GallonPerSec_input {
@@ -301,6 +137,7 @@
 
     #ppm_input:focus,
     #scfm_input:focus,
+    #sccm_input:focus,
     #GrPerMin_input:focus,
     #GrPerSec_input:focus,
     #GallonPerSec_input:focus {
@@ -324,20 +161,14 @@
       background-color: #579d1c;
     }
 
-    /* remove arrow/spinners: chrome, safari, edge, opera */
-    input::-webkit-outer-spin-button,
-    input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-
   </style>
 </head>
 <body>
   <section class="calculations">
     <div id="CONVERSION_classic">
       <!-- Classic CONVERSION formulas -->
-      <h3>CONVERSION</h3>
+      <h3>CONVERSIONS</h3>
+      <p>Air Pressure, Flow, and Correction Factor</p>
 
       <table>
         <tbody>
@@ -413,14 +244,14 @@
               <label for="ppm_input">PPM</label>
             </td>
             <td>SCFM</td>
-            <td></td>
+            <td>SCCM</td>
           </tr>
           <tr id="ppm_calc" class="calc">
             <td>
               <input type="text" inputmode="numeric" id="ppm_input" name="ppm_input" oninput="ppm_calc();">
             </td>
             <td><span id="ppm_to_scfm">--</span></td>
-            <td></td>
+            <td><span id="ppm_to_sccm">--</span></td>
           </tr>
           <tr class="empty_row">
             <td></td>
@@ -432,14 +263,34 @@
               <label for="scfm_input">SCFM</label>
             </td>
             <td>PPM</td>
-            <td></td>
+            <td>SCCM</td>
           </tr>
           <tr id="scfm_calc" class="calc">
             <td>
               <input type="text" inputmode="numeric" id="scfm_input" name="scfm_input" oninput="scfm_calc();">
             </td>
             <td><span id="scfm_to_ppm">--</span></td>
+            <td><span id="scfm_to_sccm">--</span></td>
+          </tr>
+          <tr class="empty_row">
             <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr id="scfm">
+            <td>
+              <label for="sccm_input">SCCM</label>
+            </td>
+            <td>PPM</td>
+            <td>SCFM</td>
+          </tr>
+          <tr id="sccm_calc" class="calc">
+	<!-- https://www.cincinnati-test.com/unit-pressure-conversions -->
+            <td>
+              <input type="text" inputmode="numeric" id="sccm_input" name="sccm_input" oninput="sccm_calc();">
+            </td>
+            <td><span id="sccm_to_ppm">--</span></td>
+            <td><span id="sccm_to_scfm">--</span></td>
           </tr>
           <tr class="empty_row">
             <td></td>
@@ -596,27 +447,48 @@ inAq_calc();
 
 function ppm_calc() {
     let ppm = Number(document.getElementById('ppm_input').value),
-        scfm = ppm*13.14;
+        scfm = ppm*13.14,
+        sccm = scfm*28316.8;
 
     if (ppm === 0) {
         document.getElementById('ppm_to_scfm').innerText = '--';
+        document.getElementById('ppm_to_sccm').innerText = '--';
     } else {
         document.getElementById('ppm_to_scfm').innerText = scfm.toFixed(4);
+        document.getElementById('ppm_to_sccm').innerText = sccm.toFixed(4);
     }
 }
 ppm_calc();
 
 function scfm_calc() {
     let scfm = Number(document.getElementById('scfm_input').value),
-        psi = scfm*0.0761;
+        ppm = scfm*0.0761,
+        sccm = scfm*28316.8;
 
     if (scfm === 0) {
         document.getElementById('scfm_to_ppm').innerText = '--';
+        document.getElementById('scfm_to_sccm').innerText = '--';
     } else {
-        document.getElementById('scfm_to_ppm').innerText = psi.toFixed(4);
+        document.getElementById('scfm_to_ppm').innerText = ppm.toFixed(4);
+        document.getElementById('scfm_to_sccm').innerText = sccm.toFixed(4);
     }
 }
 scfm_calc();
+
+function sccm_calc() {
+    let sccm = Number(document.getElementById('sccm_input').value),
+        scfm = sccm*0.0000353147248,
+        ppm = scfm*0.0761;
+
+    if (sccm === 0) {
+        document.getElementById('sccm_to_ppm').innerText = '--';
+        document.getElementById('sccm_to_scfm').innerText = '--';
+    } else {
+        document.getElementById('sccm_to_ppm').innerText = ppm.toFixed(4);
+        document.getElementById('sccm_to_scfm').innerText = scfm.toFixed(4);
+    }
+}
+sccm_calc();
 
 function GrPerMin_calc() {
     let GrPerMin = Number(document.getElementById('GrPerMin_input').value),

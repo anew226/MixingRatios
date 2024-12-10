@@ -340,3 +340,4 @@ if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(naviga
   document.body.addEventListener('touchend', detectDoubleTapClosure());
 }
 
+
