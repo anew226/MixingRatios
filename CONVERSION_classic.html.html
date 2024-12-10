@@ -409,8 +409,8 @@ function inHg_calc() {
         document.getElementById('inHg_to_psi').innerText = '--';
         document.getElementById('inHg_to_inAq').innerText = '--';
     } else {
-        document.getElementById('inHg_to_psi').innerText = psi.toFixed(4);
-        document.getElementById('inHg_to_inAq').innerText = inAq.toFixed(4);
+        document.getElementById('inHg_to_psi').innerText = Number(psi.toFixed(4));
+        document.getElementById('inHg_to_inAq').innerText = Number(inAq.toFixed(4));
     }
 }
 inHg_calc();
@@ -424,8 +424,8 @@ function psi_calc() {
         document.getElementById('psi_to_inHg').innerText = '--';
         document.getElementById('psi_to_inAq').innerText = '--';
     } else {
-        document.getElementById('psi_to_inHg').innerText = inHg.toFixed(4);
-        document.getElementById('psi_to_inAq').innerText = inAq.toFixed(4);
+        document.getElementById('psi_to_inHg').innerText = Number(inHg.toFixed(4));
+        document.getElementById('psi_to_inAq').innerText = Number(inAq.toFixed(4));
     }
 }
 psi_calc();
@@ -439,8 +439,8 @@ function inAq_calc() {
         document.getElementById('inAq_to_psi').innerText = '--';
         document.getElementById('inAq_to_inHg').innerText = '--';
     } else {
-        document.getElementById('inAq_to_psi').innerText = psi.toFixed(4);
-        document.getElementById('inAq_to_inHg').innerText = inHg.toFixed(4);
+        document.getElementById('inAq_to_psi').innerText = Number(psi.toFixed(4));
+        document.getElementById('inAq_to_inHg').innerText = Number(inHg.toFixed(4));
     }
 }
 inAq_calc();
@@ -454,8 +454,8 @@ function ppm_calc() {
         document.getElementById('ppm_to_scfm').innerText = '--';
         document.getElementById('ppm_to_sccm').innerText = '--';
     } else {
-        document.getElementById('ppm_to_scfm').innerText = scfm.toFixed(4);
-        document.getElementById('ppm_to_sccm').innerText = sccm.toFixed(4);
+        document.getElementById('ppm_to_scfm').innerText = Number(scfm.toFixed(4));
+        document.getElementById('ppm_to_sccm').innerText = Number(sccm.toFixed(4));
     }
 }
 ppm_calc();
@@ -469,8 +469,8 @@ function scfm_calc() {
         document.getElementById('scfm_to_ppm').innerText = '--';
         document.getElementById('scfm_to_sccm').innerText = '--';
     } else {
-        document.getElementById('scfm_to_ppm').innerText = ppm.toFixed(4);
-        document.getElementById('scfm_to_sccm').innerText = sccm.toFixed(4);
+        document.getElementById('scfm_to_ppm').innerText = Number(ppm.toFixed(4));
+        document.getElementById('scfm_to_sccm').innerText = Number(sccm.toFixed(4));
     }
 }
 scfm_calc();
@@ -484,8 +484,8 @@ function sccm_calc() {
         document.getElementById('sccm_to_ppm').innerText = '--';
         document.getElementById('sccm_to_scfm').innerText = '--';
     } else {
-        document.getElementById('sccm_to_ppm').innerText = ppm.toFixed(4);
-        document.getElementById('sccm_to_scfm').innerText = scfm.toFixed(4);
+        document.getElementById('sccm_to_ppm').innerText = Number(ppm.toFixed(4));
+        document.getElementById('sccm_to_scfm').innerText = Number(scfm.toFixed(4));
     }
 }
 sccm_calc();
@@ -500,8 +500,8 @@ function GrPerMin_calc() {
         document.getElementById('GrPerMin_to_ppm').innerText = '--';
         document.getElementById('GrPerMin_to_scfm').innerText = '--';
     } else {
-        document.getElementById('GrPerMin_to_ppm').innerText = ppm.toFixed(4);
-        document.getElementById('GrPerMin_to_scfm').innerText = scfm.toFixed(4);
+        document.getElementById('GrPerMin_to_ppm').innerText = Number(ppm.toFixed(4));
+        document.getElementById('GrPerMin_to_scfm').innerText = Number(scfm.toFixed(4));
     }
 }
 GrPerMin_calc();
@@ -522,8 +522,8 @@ function GrPerSec_calc() {
         document.getElementById('GrPerSec_to_ppm').innerText = '--';
         document.getElementById('GrPerSec_to_scfm').innerText = '--';
     } else {
-        document.getElementById('GrPerSec_to_ppm').innerText = ppm.toFixed(4);
-        document.getElementById('GrPerSec_to_scfm').innerText = scfm.toFixed(4);
+        document.getElementById('GrPerSec_to_ppm').innerText = Number(ppm.toFixed(4));
+        document.getElementById('GrPerSec_to_scfm').innerText = Number(scfm.toFixed(4));
     }
 }
 GrPerSec_calc();
@@ -537,8 +537,8 @@ function GallonPerSec_calc() {
         document.getElementById('GallonPerSec_to_ppm').innerText = '--';
         document.getElementById('GallonPerSec_to_scfm').innerText = '--';
     } else {
-        document.getElementById('GallonPerSec_to_ppm').innerText = ppm.toFixed(4);
-        document.getElementById('GallonPerSec_to_scfm').innerText = scfm.toFixed(4);
+        document.getElementById('GallonPerSec_to_ppm').innerText = Number(ppm.toFixed(4));
+        document.getElementById('GallonPerSec_to_scfm').innerText = Number(scfm.toFixed(4));
     }
 }
 GallonPerSec_calc();
@@ -551,17 +551,14 @@ function flowCorrFactor_calc() {
         corrFlow = corrFactor*flow;
     // console.log(flow)
 
-    document.getElementById('corrFactor').innerText = corrFactor.toFixed(4);
-    document.getElementById('corrFlow').innerText = corrFlow.toFixed(8);
+    document.getElementById('corrFactor').innerText = Number(corrFactor.toFixed(4));
+    document.getElementById('corrFlow').innerText = Number(corrFlow.toFixed(8));
 }
 flowCorrFactor_calc();
 
-
-
-
 // prevents user from entering anything into input that isn't either a digit or qty:1 decimal
 // NOTE: this way it's possible to use type="text" for input (I don't want to have possibility of user scrolling or using arrows to increment number value of input by +1 or -1) WHY? because this form is dealing with a lot of decimals. If user accidentally scrolls or hits arrow key, they will loose their place (number will be overwritten by an integer instead of a decimal)
-const digitPeriodRegExp = /([\d]+[\.]?[\d]*)/,
+const digitPeriodRegExp = /([\d]*[\.]?[\d]*)/,
     inputs = document.querySelectorAll('input');
 // NOTE: works perfectly :-D
 for (let input of inputs) {
@@ -573,6 +570,9 @@ for (let input of inputs) {
             input.value = '';
             if (regGroup[1]) {
                 input.value = regGroup[1];
+              if (regGroup[1] === '.') {
+                input.value = '0.';
+              }
             }
             input.oninput();
             return;
