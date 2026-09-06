@@ -142,29 +142,31 @@
       font-size: clamp(0.75rem, 1vw, 2rem);
     }
 
-    /*#formulas td {
-      background-color: #fff;
-      border-top: 1px solid black;
-      min-width: inherit;
-    }*/
-
     #formulas td, #formulas tr {
-      background-color: #fff;
       min-width: inherit;
-      border 1px solid black;
     }
     #formulas tr:first-of-type td {
-      /*min-width: 122px;*/
       min-width: 61px;
     }
-    #formulas .denominator {
+    #display_partA_denominator,
+    #display_partB_denominator {
       border-top: 1px solid black;
     }
-    #formulas tr:first-of-type {
-      /*text-align: end;*/
+    .denominator,
+    #display_partA_numerator,
+    #display_partB_numerator {
+      text-align: end;
     }
-    #formulas tr:last-of-type {
-      /*text-align: start;*/
+    #display_partA_multiplier,
+    #display_partB_multiplier {
+      text-align: start;
+    }
+    #formulas #display_total_calculations {
+      min-width: 122px;
+      text-align: center;
+    }
+    .math_signs {
+      min-width: 10px;
     }
 
   </style>
@@ -250,25 +252,25 @@
             <td id="display_partB">--</td>
             <td id="display_total">--</td>
           </tr>
-          <tr class="empty_row">
-            <td id="display_partA_calcs"></td>
-            <td id="display_partB_calcs"></td>
-            <td>Part A + Part B</td>
-          </tr>
+          <tr class="empty_row"> 
+            <td id="display_partA_userInput"></td> 
+            <td id="display_partB_userInput"></td> 
+            <td></td> 
+          </tr> 
           <table id="formulas">
             <tbody>
               <tb>
                 <tr>
-                  <td>100</td>
-                  <td rowspan="2">* 12</td>
-                  <td>2.5</td>
-                  <td rowspan="2">* 12</td>
-                  <td></td>
-                  <td rowspan="2"></td>
+                  <td id="display_partA_numerator">--</td>
+                  <td id="display_partA_multiplier" rowspan="2">--</td>
+                  <td id="display_partB_numerator">--</td>
+                  <td id="display_partB_multiplier" rowspan="2">--</td>
+                  <!-- <td></td> -->
+                  <td id="display_total_calculations" rowspan="2">--</td>
                 </tr>
                 <tr>
-                  <td><span class="denominator">100 + 2.5</span></td>
-                  <td><span class="denominator">100 + 2.5</span></td>
+                  <td class="denominator"><span id="display_partA_denominator">--</span></td>
+                  <td class="denominator"><span id="display_partB_denominator">--</span></td>
                   <td></td>
                 </tr>
               </tb>
@@ -324,23 +326,38 @@
         `(${user_input}/${b}) * ${a}`
       ];
 
-      //let partA_options = [`(${a}/(${a} + ${b})) * ${user_input}`, `(${user_input}/${a}) * ${b}`];
-      //let partB_options = [`(${b}/(${a} + ${b})) * ${user_input}`, `(${user_input}/${b}) * ${a}`];
-
       if (mixing_selected === 'part_a') {
-        document.querySelector('#display_partA_calcs').innerText = '';
-        document.querySelector('#display_partB_calcs').innerText = partA_options[1];
+        //document.querySelector('#display_partA_userInput').innerText = '';
+        document.querySelector('#display_partA_numerator').innerText = '';
+        document.querySelector('#display_partA_denominator').innerText = '';
+        document.querySelector('#display_partA_multiplier').innerText = '';
+
+        document.querySelector('#display_partB_numerator').innerText = `${user_input}`;
+        document.querySelector('#display_partB_denominator').innerText = `${a}`;
+        document.querySelector('#display_partB_multiplier').innerText = `× ${b}`;
+
       }
       if (mixing_selected === 'part_b') {
-        document.querySelector('#display_partA_calcs').innerText = partB_options[1];
-        document.querySelector('#display_partB_calcs').innerText = '';
+        //document.querySelector('#display_partB_userInput').innerText = '';
+        document.querySelector('#display_partB_numerator').innerText = '';
+        document.querySelector('#display_partB_denominator').innerText = '';
+        document.querySelector('#display_partB_multiplier').innerText = '';
+
+        document.querySelector('#display_partA_numerator').innerText = `${user_input}`;
+        document.querySelector('#display_partA_denominator').innerText = `${b}`;
+        document.querySelector('#display_partA_multiplier').innerText = `× ${a}`;
+
       }
       if (mixing_selected === 'total_needed') {
-        document.querySelector('#display_partA_calcs').innerText = partA_options[0];
-        document.querySelector('#display_partB_calcs').innerText = partB_options[0];
+        document.querySelector('#display_partA_numerator').innerText = `${a}\u00A0\u00A0\u00A0`;
+        document.querySelector('#display_partA_denominator').innerText = `${a} + ${b}`;
+        document.querySelector('#display_partA_multiplier').innerText = `× ${user_input}`;
+
+        document.querySelector('#display_partB_numerator').innerText = `${b}\u00A0\u00A0\u00A0`;
+        document.querySelector('#display_partB_denominator').innerText = `${a} + ${b}`;
+        document.querySelector('#display_partB_multiplier').innerText = `× ${user_input}`;
       }
     }
-    //display_formulas('total_needed');
 
     // change background color of UI elements (based on user input)
     function highlight(mixing_selected) {
@@ -394,18 +411,22 @@
       let display_partA = document.querySelector('#display_partA');
       let display_partB = document.querySelector('#display_partB');
       let display_total = document.querySelector('#display_total');
+      let display_total_calcs = document.querySelector('#display_total_calculations');
       
-      if(mixing_selected === "total_needed") {
-        display_partA.innerText = parseFloat((a/(a + b)*Number(user_input)).toFixed(2));
-        display_partB.innerText = parseFloat((b/(a + b)*Number(user_input)).toFixed(2));
-      }
       if(mixing_selected === "part_a") {
         display_partA.innerText = user_input;
         display_partB.innerText = parseFloat((Number(user_input)/a * b).toFixed(2));
+        display_total_calcs.innerText = `${user_input} + ${display_partB.innerText}`;
       }
       if(mixing_selected === "part_b") {
         display_partA.innerText = parseFloat((Number(user_input)/b * a).toFixed(2));
         display_partB.innerText = user_input;
+        display_total_calcs.innerText = `${display_partA.innerText} + ${user_input}`;
+      }
+      if(mixing_selected === "total_needed") {
+        display_partA.innerText = parseFloat((a/(a + b)*Number(user_input)).toFixed(2));
+        display_partB.innerText = parseFloat((b/(a + b)*Number(user_input)).toFixed(2));
+        display_total_calcs.innerText = `${display_partA.innerText} + ${display_partB.innerText}`;
       }
 
       // display total weight of mixture
