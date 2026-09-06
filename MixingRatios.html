@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<!-- Default HTML 5 Boilerplate (Feb 2021) -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mixing Ratios</title>
+  <style>
+    body {
+      background-color: rgb(231, 233, 241);
+      font-family: Helvetica Neue, Helvetica, Arial, sans-serif;
+      /* get rid of padding and margin of browser */
+      margin: 0;
+      padding: 0;
+    }
+
+
+    h2 {
+      color: black;
+      font-size: 2.2rem;
+      text-shadow: grey 1px 0 1px;
+    }
+
+    h3 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    .calculations {
+      padding-top: 5px;
+      display: flex;
+      flex-flow: row wrap;
+      justify-content: center;
+    }
+
+    input {
+      font-size: larger;
+      text-align: center;
+      max-width: 130px;
+    }
+
+
+    .calculations div {
+      /*background-color: rgb(255, 242, 200);*/
+      /*background: #2A7B9B;*/
+      /*background: linear-gradient(90deg,rgba(42, 123, 155, 1) 0%, rgba(87, 199, 133, 1) 54%, rgba(216, 83, 237, 1) 100%);*/
+      /*background: #2A7B9B;*/
+      /*background: linear-gradient(90deg,rgba(42, 123, 155, 0.42) 0%, rgba(87, 199, 133, 0.41) 54%, rgba(216, 83, 237, 0.36) 100%);*/
+      background: #2A7B9B;
+      background: linear-gradient(90deg,rgba(42, 123, 155, 0.42) 0%, rgba(87, 199, 133, 0.41) 54%, rgba(42, 123, 155, 0.36) 100%);
+      border: 1px solid black;
+      border-radius: 30px;
+      box-shadow: grey 1px 1px 5px;
+      height: 430px;
+      text-align: center;
+      margin: 12px;
+      width: 390px;
+    }
+
+    #MixingRatio {
+      height: 100%;
+      /*padding-bottom: 26px;*/
+      width: 408.45px;
+      padding: 30px 10px;
+    }
+
+    #mixing_ratio_display {
+      text-align: start;
+    }
+
+    #MixingRatio table {
+      display: table;
+      border-collapse: collapse;
+    }
+
+    table {
+      /*font-size: clamp(0.85rem, 1.5vw, 5rem);*/
+      /*font-size: clamp(1.85rem, 1.8vw, 7rem);*/
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    td {
+      border: none;
+      max-width: 122px;
+      min-width: 122px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      /*padding: 0 4px;*/
+    }
+
+    #user_input {
+      border: none;
+      height: inherit;
+      background-color: #FFD182;
+      color: #171ED1;
+      border-radius: 5px;
+    }
+
+    #display_total {
+      background-color: #FFD182;
+      border-radius: 5px;
+      color: #171ED1;
+    }
+
+    .empty_row td {
+      height: 21px;
+      width: 120px;
+    }
+
+    .empty_row_green {
+      height: 9px;
+      width: 120px;
+      background-color: #579d1c;
+    }
+
+    select option[value=""] {
+      display: none;
+    }
+
+    select {
+      text-align: center;
+      padding: 6px 12px;
+      border-color: gray;
+      border-radius: 5px;
+      font-size: clamp(0.85rem, 1.5vw, 5rem);
+    }
+
+    #sealant_select {
+      margin-bottom: 12px;
+    }
+
+    #mixing_select {
+      max-width: 158px;
+    }
+
+    #display_partA_calcs,
+    #display_partB_calcs {
+      font-size: clamp(0.75rem, 1vw, 2rem);
+    }
+
+    /*#formulas td {
+      background-color: #fff;
+      border-top: 1px solid black;
+      min-width: inherit;
+    }*/
+
+    #formulas td, #formulas tr {
+      background-color: #fff;
+      min-width: inherit;
+      border 1px solid black;
+    }
+    #formulas tr:first-of-type td {
+      /*min-width: 122px;*/
+      min-width: 61px;
+    }
+    #formulas .denominator {
+      border-top: 1px solid black;
+    }
+    #formulas tr:first-of-type {
+      /*text-align: end;*/
+    }
+    #formulas tr:last-of-type {
+      /*text-align: start;*/
+    }
+
+  </style>
+</head>
+
+<body>
+  <section class="calculations">
+    <div id="MixingRatio">
+      <h3>Mixing Ratios</h3>
+      <p>Select your sealant</p>
+      <select id="sealant_select" oninput="sealant_selected();">
+        <option selected="true" disabled="disabled" value="">Make Selection First</option>
+        <!-- <option value="15/100">PS 870 A</option> <!-- checked --> -->
+        <!-- <option value="17/100">PS 870 B or C</option> <!-- checked --> -->
+        <!-- <option value="10/100">PS 890 B or C</option> <!-- checked --> -->
+        <!-- <option value="1/12.3">PR 1827</option> <!-- checked --> -->
+        <!-- <option value="10/100">PR 895</option> <!-- checked --> -->
+        <!-- <option value="7.5/1">PR 1422 B NA</option> <!-- checked --> -->
+        <!-- <option value="6.7/100">PR 1460</option> -->
+        <!-- <option value="33/100">Loctite 934</option> -->
+        <!-- <option value="1/20">RTV-3110</option> -->
+
+
+        <!-- Mixing Ratios from Component Shop Sheet (posted on wall) -->
+        <option value="10/1">Flame Master 3204 A-2</option>
+        <option value="10/1">Flame Master 3204 B-1/2</option>
+        <option value="10/1">Flame Master 3204 B-2</option>
+        <option value="10/1">Flame Master 3300</option>
+        <option value="10/1">Sky Geek Low Adhesion 3300 B-2</option>
+        <option value="100/2.5">Sky Geek Firewall C/S 1900</option>
+        <option value="10/2.7">Magnolia 6398</option>
+        <option value="10/3.3">Loctite 934</option>
+        <option value="10/5.8">Loctite 956</option>
+        <option value="10/3">Loctite 9396</option>
+        <option value="10/2.3">Loctite 9309</option>
+        <option value="10/2.2">Loctite 9309.3</option>
+        <option value="10/1.7">PPG 870 B-2</option>
+        <option value="12/1">PPG 1440 B-1/2</option>
+        <option value="12/1">PPG 1750 B-2</option>
+        <option value="10/1">Dapco 3300</option>
+      </select>
+
+      <table>
+        <tbody>
+          <tr>
+            <td colspan="2">Mixing Ratio Part A / Part B <small>(by weight)</small>:</td>
+            <td id="mixing_ratio_display">--</td>
+          </tr>
+          <tr class="empty_row">
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td colspan="2">
+              <select id="mixing_select" oninput="mixing_selected();">
+                <option value="total_needed">Total Needed</option>
+                <option value="part_a">Part A</option>
+                <option value="part_b">Part B</option>
+              </select>
+            </td>
+          </tr>
+          <tr id="sealant_calc" class="clac">
+            <td colspan="2">
+              <input type="text" inputmode="numeric" id="user_input" name="user_input" oninput="sealant_calc(); display_formulas();">
+            </td>
+          </tr>
+          <tr>
+            <td colspan="3" id="user_alerts"></td>
+          </tr>
+          <tr class="empty_row">
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Part A</td>
+            <td>Part B</td>
+            <td>Total</td>
+          </tr>
+          <tr>
+            <td id="display_partA">--</td>
+            <td id="display_partB">--</td>
+            <td id="display_total">--</td>
+          </tr>
+          <tr class="empty_row">
+            <td id="display_partA_calcs"></td>
+            <td id="display_partB_calcs"></td>
+            <td>Part A + Part B</td>
+          </tr>
+          <table id="formulas">
+            <tbody>
+              <tb>
+                <tr>
+                  <td>100</td>
+                  <td rowspan="2">* 12</td>
+                  <td>2.5</td>
+                  <td rowspan="2">* 12</td>
+                  <td></td>
+                  <td rowspan="2"></td>
+                </tr>
+                <tr>
+                  <td><span class="denominator">100 + 2.5</span></td>
+                  <td><span class="denominator">100 + 2.5</span></td>
+                  <td></td>
+                </tr>
+              </tb>
+            </tbody>
+          </table>
+
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  </div>
+
+  <script>
+    // displays mixing ratio of selected sealant & runs sealant_calc();
+    function sealant_selected() {
+      let selected = document.querySelector('select');
+
+      // update UI
+      let display_ratio = document.querySelector('#mixing_ratio_display');
+      display_ratio.innerText = selected.value;
+      display_formulas();
+      sealant_calc();
+    }
+    
+    // run sealant_calc() when mixing_selected is changed
+    // also update UI (colour of background of either Part A, Part B, or total change to orange background depending on selection)
+    function mixing_selected() {
+      let mixing_selected = document.querySelector('#mixing_select').value;
+      highlight(mixing_selected);
+      display_formulas();
+      sealant_calc();
+    }
+
+    // display the formulas below Part A, Part B
+    function display_formulas() {
+      let mixing_selected = document.querySelector('#mixing_select').value;
+      let sealant_selected = document.querySelector('#sealant_select').value;
+      let user_input = document.querySelector('#user_input').value;
+
+      let reg = /(.+)\/(.+)/;
+      let arr = reg.exec(sealant_selected);
+      let a = Number(arr[1]);
+      let b = Number(arr[2]);
+
+      let partA_options = [
+        `(${a}/(${a} + ${b})) * ${user_input}`, 
+        `(${user_input}/${a}) * ${b}`
+      ];
+
+      let partB_options = [
+        `(${b}/(${a} + ${b})) * ${user_input}`, 
+        `(${user_input}/${b}) * ${a}`
+      ];
+
+      //let partA_options = [`(${a}/(${a} + ${b})) * ${user_input}`, `(${user_input}/${a}) * ${b}`];
+      //let partB_options = [`(${b}/(${a} + ${b})) * ${user_input}`, `(${user_input}/${b}) * ${a}`];
+
+      if (mixing_selected === 'part_a') {
+        document.querySelector('#display_partA_calcs').innerText = '';
+        document.querySelector('#display_partB_calcs').innerText = partA_options[1];
+      }
+      if (mixing_selected === 'part_b') {
+        document.querySelector('#display_partA_calcs').innerText = partB_options[1];
+        document.querySelector('#display_partB_calcs').innerText = '';
+      }
+      if (mixing_selected === 'total_needed') {
+        document.querySelector('#display_partA_calcs').innerText = partA_options[0];
+        document.querySelector('#display_partB_calcs').innerText = partB_options[0];
+      }
+    }
+    //display_formulas('total_needed');
+
+    // change background color of UI elements (based on user input)
+    function highlight(mixing_selected) {
+      let options = ['#display_partA', '#display_partB', '#display_total'];
+
+      // remove all highlights
+      for (let i = 0; i < options.length; i++) {
+        let element = document.querySelector(options[i]);
+        element.style.backgroundColor = 'inherit';
+        element.style.color= 'inherit';
+        element.style.borderRadius = 'inherit';
+      }
+
+      let highlighted = '';
+      if (mixing_selected === 'part_a') highlighted = options[0];
+      if (mixing_selected === 'part_b') highlighted = options[1];
+      if (mixing_selected === 'total_needed') highlighted = options[2] 
+
+      // highlight selected option
+      let element = document.querySelector(highlighted)
+      element.style.backgroundColor = '#FFD182';
+      element.style.color= '#171ED1';
+      element.style.borderRadius = '5px';
+    }
+
+    // update UI to display error message to user
+    function user_alert(msg) {
+      let user_alerts = document.querySelector('#user_alerts');
+      user_alerts.innerText = msg;
+    }
+    
+    function sealant_calc() {
+      let sealant_selected = document.querySelector('#sealant_select').value;
+      let user_input = document.querySelector('#user_input').value;
+
+      // if user tries to interact with sealant_calc without selecting sealant, user gets error message displayed on screen
+      if(sealant_selected === "") {
+        user_alert('( ☞•́⍛•̀)╭☞ Select a sealant');
+        return;
+      } else {
+        user_alerts.innerText = '';
+      }
+
+      let mixing_selected = document.querySelector('#mixing_select').value;
+      let reg = /(.+)\/(.+)/;
+      let arr = reg.exec(sealant_selected);
+      let a = Number(arr[1]);
+      let b = Number(arr[2]);
+
+      // update UI
+      let display_partA = document.querySelector('#display_partA');
+      let display_partB = document.querySelector('#display_partB');
+      let display_total = document.querySelector('#display_total');
+      
+      if(mixing_selected === "total_needed") {
+        display_partA.innerText = parseFloat((a/(a + b)*Number(user_input)).toFixed(2));
+        display_partB.innerText = parseFloat((b/(a + b)*Number(user_input)).toFixed(2));
+      }
+      if(mixing_selected === "part_a") {
+        display_partA.innerText = user_input;
+        display_partB.innerText = parseFloat((Number(user_input)/a * b).toFixed(2));
+      }
+      if(mixing_selected === "part_b") {
+        display_partA.innerText = parseFloat((Number(user_input)/b * a).toFixed(2));
+        display_partB.innerText = user_input;
+      }
+
+      // display total weight of mixture
+      display_total.innerText = parseFloat((Number(display_partA.innerText) + Number(display_partB.innerText)).toFixed(2));
+    }
+
+
+    // prevents user from entering anything into input that isn't either a digit or qty:1 decimal
+    // NOTE: this way it's possible to use type="text" for input (I don't want to have possibility of user scrolling or using arrows to increment number value of input by +1 or -1) WHY? because this form is dealing with a lot of decimals. If user accidentally scrolls or hits arrow key, they will loose their place (number will be overwritten by an integer instead of a decimal)
+    const digitPeriodRegExp = /([\d]*[\.]?[\d]*)/,
+      inputs = document.querySelectorAll('input');
+    // NOTE: works perfectly :-D
+    for (let input of inputs) {
+      input.addEventListener('input', function () {
+        let num = Number(input.value),
+          regGroup = digitPeriodRegExp.exec(input.value);
+
+        if (typeof input.value === "string" && regGroup !== null) {
+          input.value = '';
+          if (regGroup[1]) {
+            input.value = regGroup[1];
+            if (regGroup[1] === '.') {
+              input.value = '0.';
+            }
+          }
+          input.oninput();
+          return;
+        } else {
+          input.value = '';
+          input.oninput();
+          return;
+        }
+      })
+    }
+
+    // add gesture for user to select all text in field using doubleclick
+    for (let input of inputs) {
+      input.addEventListener('dblclick', function () {
+        input.select();
+      })
+    }
+
+    // Code by ethanny2
+    // https://gist.github.com/ethanny2/44d5ad69970596e96e0b48139b89154b
+    // Based on this http://jsfiddle.net/brettwp/J4djY/
+    function detectDoubleTapClosure() {
+      let lastTap = 0;
+      let timeout;
+      return function detectDoubleTap(event) {
+        const curTime = new Date().getTime();
+        const tapLen = curTime - lastTap;
+        if (tapLen < 500 && tapLen > 0) {
+          // console.log('Double tapped!');
+          if (event.target.type === "text") {
+            event.target.select();
+          }
+          event.preventDefault();
+        } else {
+          timeout = setTimeout(() => {
+            clearTimeout(timeout);
+          }, 500);
+        }
+        lastTap = curTime;
+      };
+    }
+
+    /* Regex test to determine if user is on mobile */
+    if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+      document.body.addEventListener('touchend', detectDoubleTapClosure());
+    }
+
+  </script>
+</body>
+
+</html>
